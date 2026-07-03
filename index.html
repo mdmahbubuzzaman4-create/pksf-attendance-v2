@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKSF উপস্থিতি — লোড হচ্ছে</title>
+</head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding-top:80px;color:#0a2f5c;">
+  <p>উপস্থিতি ফর্ম খোলা হচ্ছে...</p>
+  <script>
+    // ====== এই লাইনে আপনার Apps Script Web App URL বসান ======
+    var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbymTdXrpHEs8Fuj2FPN7sJXOpx9ReuZvXv2nLNl75LI4StHpOTj1iU0PX2BwDoe3e9RaQ/exec';
+    // ===========================================================
+
+    var params = new URLSearchParams(window.location.search);
+    var ev = params.get('ev') || '';
+    window.location.replace(APPS_SCRIPT_URL + '?ev=' + encodeURIComponent(ev));
+  </script>
+  <noscript>জাভাস্ক্রিপ্ট চালু করে আবার চেষ্টা করুন।</noscript>
+</body>
+</html>
