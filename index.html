@@ -3,10 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PKSF উপস্থিতি — লোড হচ্ছে</title>
+<title>PKSF ডিজিটাল উপস্থিতি</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #f4f6f9; }
+  #loadingMsg { font-family: Arial, sans-serif; text-align: center; padding-top: 80px; color: #0a2f5c; }
+  iframe { width: 100%; height: 100vh; border: none; display: block; }
+</style>
 </head>
-<body style="font-family:Arial,sans-serif;text-align:center;padding-top:80px;color:#0a2f5c;">
-  <p>উপস্থিতি ফর্ম খোলা হচ্ছে...</p>
+<body>
+  <!--
+    গুরুত্বপূর্ণ: এই পেজটি ইচ্ছাকৃতভাবে Apps Script URL-এ redirect করে না।
+    এর বদলে Apps Script ফর্মটা একটা iframe-এর ভেতরে লোড করা হয়, যাতে
+    ব্রাউজারের ঠিকানা বার সবসময় এই github.io পেজেই থাকে। এতে Android-এ
+    Google Drive অ্যাপ script.google.com লিংক intercept করতে পারে না,
+    কারণ সেটা শুধু top-level navigation-এর ক্ষেত্রে হয়, iframe-এর ভেতরে না।
+  -->
+  <div id="loadingMsg">উপস্থিতি ফর্ম খোলা হচ্ছে...</div>
   <script>
     // ====== এই লাইনে আপনার Apps Script Web App URL বসান ======
     var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbymTdXrpHEs8Fuj2FPN7sJXOpx9ReuZvXv2nLNl75LI4StHpOTj1iU0PX2BwDoe3e9RaQ/exec';
@@ -14,7 +26,13 @@
 
     var params = new URLSearchParams(window.location.search);
     var ev = params.get('ev') || '';
-    window.location.replace(APPS_SCRIPT_URL + '?ev=' + encodeURIComponent(ev));
+
+    var iframe = document.createElement('iframe');
+    iframe.src = APPS_SCRIPT_URL + '?ev=' + encodeURIComponent(ev);
+    iframe.onload = function () {
+      document.getElementById('loadingMsg').style.display = 'none';
+    };
+    document.body.appendChild(iframe);
   </script>
   <noscript>জাভাস্ক্রিপ্ট চালু করে আবার চেষ্টা করুন।</noscript>
 </body>
